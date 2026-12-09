@@ -1,0 +1,143 @@
+{
+  "route": {
+    "planned_length_m": 90.72682095458052,
+    "start_m": [
+      5.0,
+      5.0
+    ],
+    "goal_m": [
+      75.0,
+      55.0
+    ],
+    "static_obstacle_regions": 4
+  },
+  "benchmark": {
+    "controllers": [
+      "Pure Pursuit",
+      "Stanley"
+    ],
+    "scenarios": [
+      {
+        "name": "nominal",
+        "sensors": {
+          "gps_standard_deviation_m": 1.5,
+          "wheel_speed_standard_deviation_m_s": 0.12,
+          "steering_standard_deviation_deg": 0.35,
+          "gps_period_s": 1.0,
+          "gps_dropout_start_s": null,
+          "gps_dropout_end_s": null
+        },
+        "dynamic_obstacle": false,
+        "description": "Nominal sensor noise with static obstacles only."
+      },
+      {
+        "name": "crossing_obstacle",
+        "sensors": {
+          "gps_standard_deviation_m": 1.5,
+          "wheel_speed_standard_deviation_m_s": 0.12,
+          "steering_standard_deviation_deg": 0.35,
+          "gps_period_s": 1.0,
+          "gps_dropout_start_s": null,
+          "gps_dropout_end_s": null
+        },
+        "dynamic_obstacle": true,
+        "description": "A moving obstacle crosses the planned path and forces a yield."
+      },
+      {
+        "name": "high_sensor_noise",
+        "sensors": {
+          "gps_standard_deviation_m": 3.0,
+          "wheel_speed_standard_deviation_m_s": 0.25,
+          "steering_standard_deviation_deg": 0.75,
+          "gps_period_s": 1.0,
+          "gps_dropout_start_s": null,
+          "gps_dropout_end_s": null
+        },
+        "dynamic_obstacle": false,
+        "description": "GPS, wheel-speed and steering noise are approximately doubled."
+      },
+      {
+        "name": "gps_dropout",
+        "sensors": {
+          "gps_standard_deviation_m": 1.5,
+          "wheel_speed_standard_deviation_m_s": 0.12,
+          "steering_standard_deviation_deg": 0.35,
+          "gps_period_s": 1.0,
+          "gps_dropout_start_s": 5.0,
+          "gps_dropout_end_s": 18.0
+        },
+        "dynamic_obstacle": false,
+        "description": "GPS is unavailable for thirteen seconds while dead reckoning continues."
+      }
+    ],
+    "random_seeds": [
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110,
+      111,
+      112,
+      113,
+      114,
+      115,
+      116,
+      117,
+      118,
+      119,
+      120
+    ],
+    "total_runs": 160,
+    "overall_success_rate": 0.9625,
+    "total_collision_events": 0,
+    "controller_summary": [
+      {
+        "controller": "Pure Pursuit",
+        "success_rate": 0.975,
+        "collision_count": 0,
+        "cross_track_rmse_mean_m": 1.0129126575976914,
+        "travel_time_mean_s": 39.61375,
+        "ekf_position_rmse_mean_m": 1.1891667376304746
+      },
+      {
+        "controller": "Stanley",
+        "success_rate": 0.95,
+        "collision_count": 0,
+        "cross_track_rmse_mean_m": 1.2038965405385365,
+        "travel_time_mean_s": 44.91125,
+        "ekf_position_rmse_mean_m": 1.184452281907991
+      }
+    ]
+  },
+  "tuning_seeds": [
+    11,
+    29,
+    47,
+    3,
+    5,
+    7,
+    13,
+    17,
+    19,
+    23
+  ],
+  "scenario_success_rates": {
+    "nominal": 1.0,
+    "crossing_obstacle": 0.95,
+    "high_sensor_noise": 0.9,
+    "gps_dropout": 1.0
+  },
+  "checks": {
+    "zero_collisions_all_runs": true,
+    "nominal_success_rate": 1.0,
+    "nominal_and_crossing_tracking_rmse_below_2m": true,
+    "ekf_better_than_raw_gps_without_dropout_fraction": 1.0,
+    "dynamic_scenarios_triggered_yield": true,
+    "failed_runs": 6
+  }
+}
